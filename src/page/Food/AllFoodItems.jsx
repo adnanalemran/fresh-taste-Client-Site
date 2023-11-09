@@ -42,7 +42,7 @@ const AllFoodItems = () => {
   const [itemsPerPage, setItemsPerPage] = useState(9);
   const numberOfPages = parseInt(Math.ceil(count / itemsPerPage));
   const [currentPage, setCurrentPage] = useState(0);
-  const [searchQuery, setSearchQuery] = useState("");
+
   const [searchResults, setSearchResults] = useState([]);
 
   useEffect(() => {
@@ -65,21 +65,23 @@ const AllFoodItems = () => {
     }
   };
 
+  const [searchQuery, setSearchQuery] = useState("");
   const handleSearch = (e) => {
     e.preventDefault();
-    fetch(`https://b8a11-server-side-adnanalemran.vercel.app/food/search?search=${searchQuery}`)
+    fetch(`https://b8a11-server-side-adnanalemran.vercel.app/food/search/${searchQuery}`)
       .then((res) => res.json())
       .then((data) => setSearchResults(data))
-      .catch((error) => console.error("Error searching for food items:", error));
+      .catch((error) =>
+        console.error("Error searching for food items:", error)
+      );
   };
 
   return (
-
     <div className="py-28 md:w-[768px] lg:w-[1280px] mx-auto">
-       <Helmet>
+      <Helmet>
         <title>FreshTaste || All food page</title>
       </Helmet>
-      {/* <div className="w-full flex ">
+      <div className="w-full flex ">
         <form onSubmit={handleSearch} className="form-control mx-auto">
           <div className="input-group">
             <input
@@ -108,7 +110,7 @@ const AllFoodItems = () => {
             </button>
           </div>
         </form>
-      </div> */}
+      </div>
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
         {searchResults.length > 0 ? (
           searchResults.map((foodItem) => (
